@@ -12,11 +12,13 @@ SAST Link 的注册分为以下几步：
 
 其中这个接口属于`/verify/account`路径，属于 `api -> v1 -> user.go` 文件中的 `VerifyAccount` 函数，关于接口的定义及参数请查看 API-Doc.md（API 文档）。
 
-在这一步之后我们会给用户签发一个 Token，这个 Token 在后面会起作用。
+在这一步之后我们会给用户签发一个 Token，这个 Token 在后面会起作用。实际上这里的 Token 在我们的代码中是被叫做 Ticket 的，来自[windpo](https://github.com/windpo)。
 
 ### 2. 发送验证邮件
 
-上一步通过之后，会发送验证码给用户邮箱。但是这个接口需要使用 Token 验证，请查看 API 文档。
+上一步通过之后，会发送验证码给用户邮箱。但是这个接口需要使用 Token 验证，请查看 Api 文档。
+
+这一步会更新 Ticket，将 Ticket 在 redis 中的 value 更新，以说明这个用户这一步已完成。下面的每一步也是这样。
 
 ### 3. 验证验证码
 
@@ -30,3 +32,12 @@ SAST Link 的注册分为以下几步：
 
 ## 登录
 
+### 1. 验证帐号有效性
+
+登录时也需要验证帐号有效性，与注册使用的是同一个接口，只是其中有个 `flag` 参数不同，详情请查看 Api 文档。
+
+这一步同样会给用户签发一个 Ticket，用于用户登录。这里的 Ticket 被称为 LOGIN_TICKET。
+
+### 2. 登录
+
+这个接口接受一个 `password` 的参数和一个 `LOGIN_TICKET` 的 Ticket。
