@@ -46,13 +46,66 @@ SAST Link 的注册分为以下几步：
 
 ## Oauth
 
-Oauth 可以参考飞书文档：(Login Process)[https://open.feishu.cn/document/common-capabilities/sso/web-application-sso/web-app-overview]
+Oauth 可以参考飞书文档：
+(Login Process)[https://open.feishu.cn/document/common-capabilities/sso/web-application-sso/web-app-overview]
 
 emm，似乎没什么好说的（
 
 接口都可以在 apifox 里查看。~~我懒得导出了~~
 
 ### oauth 认证 `/oauth2/authorize`
+
+Oauth 认证流程如下（获取授权码 (authorization code) ）：
+
+```
++----------------------------+
+|                            |
+|   HandleAuthorizeRequest   |
+|                            |
++------------+---------------+
+             |
+             |
+             v
++------------+---------------+
+|                            |
+|   ValidationAuthorizeReques|
+|                            |
++------------+---------------+
+             |
+             |
+             |
+             v
++------------+---------------+
+|                            |
+|   UserAuthorizationHandler |
+|                            |
++------------+---------------+
+             |
+             |
+             |
+             v
++------------+---------------+
+|                            |
+|      Get the scope of      |
+|       authorizetion        |
++------------+---------------+
+             |
+             |
+             v
++------------+---------------+
+|                            |
+|   specify the expiration   |
+|    time of access token    |
++------------+---------------+
+             |
+             |
+             v
++------------+---------------+
+|                            |
+|    Redirect to client      |
+|                            |
++----------------------------+
+```
 
 这个接口用于认证，如果用户登录过 sast link，则直接跳转到 `/oauth2/auth` 页面让用户授权，
 如果没有登录过，则跳转到登录页面那边 `/verify`。登录之后再跳转到授权页面（这里应该需要与前端协调）。
